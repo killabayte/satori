@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Shishō · Домашняя мастерская</title>
+<style>
+:root{--ink:#15352e;--soft:#516961;--red:#af3f2a;--paper:#fbfaf4;--line:#d5dbcd;--fog:#eaf0e7;--white:#fffffb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+button,textarea{font:inherit;color:inherit}button{cursor:pointer;background:transparent;border:0;padding:0;line-height:1.35}
+button,.choice,label{touch-action:manipulation;transition:background .15s,box-shadow .15s}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #d28538;outline-offset:3px}
+button:disabled{opacity:.55;cursor:default}
+.wrap{width:min(1060px,93%);margin:auto}
+header,footer,.row,.actions,.brand,nav,.top,.choice,.score,.nums{display:flex;align-items:center}
+header,footer,.row,.top{justify-content:space-between;gap:12px}
+header{padding:24px 0 22px;border-bottom:1px solid var(--line)}
+.brand{gap:12px;font:700 33px/1 Georgia,serif;letter-spacing:-1.6px}
+.mark{background:var(--red);width:38px;height:38px;border-radius:11px;display:grid;place-items:center}
+nav{padding:4px;border-radius:30px;background:#e9ece3}
+nav button,.small,.hint,.primary,.secondary,.option,.audio{font-weight:600}
+nav button{padding:10px 21px;border-radius:25px;font-size:15px}
+[aria-pressed=true]{background:var(--ink);color:white}
+main{padding:32px 0 30px}
+h1,h2,p{margin:0}h1,h2,.question{font-family:Georgia,"Times New Roman",serif;font-weight:500;line-height:1.1;letter-spacing:-.03em}
+h1{font-size:clamp(35px,4.2vw,52px)}h2{font-size:32px}h3{margin:0;font-size:17px}
+p+p{margin-top:12px}
+.top{align-items:flex-end;margin-bottom:22px}
+.tag{color:var(--red);font-weight:700;letter-spacing:1.8px;font-size:11px;text-transform:uppercase;margin-bottom:9px}
+.small,.hint,.audio{font-size:14px}.small{color:var(--soft);text-decoration:underline;text-underline-offset:4px;padding:8px 0}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--white)}
+.left,.right,.single{padding:clamp(22px,3vw,38px)}
+.left{background:var(--fog);display:flex;flex-direction:column;justify-content:center;gap:20px}
+.art{padding:0;display:block;position:relative;min-height:365px;background:linear-gradient(#cedfd9,#ffebcf 70%,#acc7b5)}
+.art svg{display:block;width:100%;height:100%;position:absolute;inset:0}
+.right{display:flex;flex-direction:column;gap:20px;justify-content:center}
+.question{font-size:clamp(25px,2.4vw,32px);line-height:1.21;letter-spacing:-.018em}
+.hint{color:var(--soft);font-weight:400}.audio{display:inline-flex;align-items:center;gap:8px;align-self:start;color:#1c5d4f;border:1px solid #abc2b9;border-radius:23px;padding:9px 15px}
+.nums{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.num{font-size:22px;font-weight:600;padding:11px 0;border-radius:13px;border:1px solid #c9d4c8;background:var(--paper)}
+.skip{font-size:26px;color:var(--red);background:#f9eee2}
+.primary,.secondary{padding:13px 20px;font-size:15px;border-radius:28px}
+.primary{color:white;background:var(--ink)}.secondary{border:1px solid #aebfb2}
+.actions{flex-wrap:wrap;gap:12px}
+.footnote{padding:18px 22px;display:flex;gap:15px;margin-top:18px;border:1px solid var(--line);border-radius:16px;align-items:flex-start;font-size:15px}
+.footnote b{flex:none}.tip{background:#f8edda;padding:14px 17px;border-radius:13px;font-size:15px}
+footer{padding:16px 0 25px;border-top:1px solid var(--line);color:var(--soft);font-size:13px}
+footer .small{font-size:13px}
+.single{background:var(--white);border-radius:22px;border:1px solid var(--line);max-width:820px;margin:auto;display:grid;gap:18px}
+.facts{display:grid;gap:12px}.facts div,.score{display:flex;justify-content:space-between;border-top:1px solid #bbccc1;gap:15px;padding-top:12px}
+.score b{text-align:right}.facts b{white-space:nowrap}.choice{gap:12px;padding:14px 16px;text-align:left;border:1px solid var(--line);border-radius:15px;font-size:15px;background:var(--paper)}
+.index{font-size:13px;letter-spacing:1px;color:var(--red);font-weight:700}
+legend{font-weight:700}fieldset{padding:0;border:0;margin:0;min-width:0}
+label{display:flex;align-items:flex-start;gap:12px;padding:10px 4px;cursor:pointer}
+input{accent-color:var(--ink);min-width:20px;width:20px;height:20px;margin-top:2px}
+textarea{width:100%;resize:vertical;min-height:105px;background:var(--paper);border:1px solid #b7c8b9;border-radius:13px;padding:14px}
+dialog{background:var(--white);padding:26px;border:0;border-radius:24px;max-width:min(610px,94%);color:var(--ink)}
+dialog::backdrop{background:#13282299}dialog p{margin:16px 0}dialog textarea{height:28vh;font:14px/1.45 monospace;margin-bottom:13px}
+#status{color:var(--red);font-size:14px}.box{display:grid;gap:12px}
+@media(hover:hover){.choice:hover,.secondary:hover,.audio:hover,.num:hover,nav button[aria-pressed=false]:hover,label:hover{background:#e2eddf}.primary:hover{background:#225847}.small:hover{color:var(--red)}}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.art{min-height:0;height:clamp(214px,68vw,385px)}.art svg{width:100%}.right,.left{gap:15px}.art{padding:0}.nums{gap:7px}.num{padding:10px 0}.footnote{display:block}.footnote b{display:block;margin-bottom:5px}}
+@media(max-width:540px){.wrap{width:92%}header{padding:16px 0;gap:4px;flex-wrap:wrap}.brand{font-size:24px;gap:7px}.mark{width:30px;height:30px;border-radius:8px}.mark svg{width:24px}nav button{padding:9px 10px;font-size:13px}main{padding:21px 0}.top{margin-bottom:16px;display:block;position:relative}.top .small{position:absolute;right:0;top:-10px;font-size:13px}.top .tag{font-size:10px;letter-spacing:1px;max-width:74%}h1{font-size:33px}h2{font-size:27px}.question{font-size:24px}.left,.right,.single{padding:20px}.art{padding:0}.nums{gap:5px}.num{font-size:19px}.choice,.facts,.score,body{font-size:15px}footer{align-items:flex-start;flex-direction:column;gap:0}dialog{padding:20px}}
+@media(max-width:365px){.top .small{position:static}.top .tag{max-width:none}.num{min-height:44px}.facts div{flex-wrap:wrap;gap:2px}.single{padding:16px}nav button{padding:9px 7px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<button class="brand" data-action="reset" aria-label="Начать заново"><span class="mark"><svg width="29" height="29" viewBox="0 0 32 32" aria-hidden="true"><circle cx="21" cy="8" r="4" fill="#ffdfaa"/><path d="M3 24L13 9L23 24M17 24L23 15L29 24" fill="none" stroke="#fff9ee" stroke-width="2.3" stroke-linejoin="round"/></svg></span>Shishō</button>
+<nav aria-label="Занятия"><button id="child" data-action="child">С ребёнком</button><button id="adult" data-action="adult">CTO / MLOps</button></nav>
+</header>
+<main id="stage" tabindex="-1"></main>
+<footer><span>Локальная демоверсия · Без записи ответов и подключения к ИИ</span><button class="small" id="promptButton" data-action="prompt"></button></footer>
+</div>
+<dialog id="promptDialog" aria-labelledby="dialogTitle">
+<div class="row"><h2 id="dialogTitle"></h2><button class="small" data-action="close">Закрыть</button></div>
+<p id="dialogText"></p>
+<textarea id="promptText" readonly aria-label="Инструкция для модели" spellcheck="false"></textarea>
+<div class="actions"><button class="primary" data-action="copy">Скопировать</button><span id="status" role="status"></span></div>
+</dialog>
+<script>
+'use strict';
+const prompts = {adult:{{MENTOR}},child:{{PARENT}}};
+{{CORE}}
+{{VIEW}}
+</script>
+</body>
+</html>
