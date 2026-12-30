@@ -6,13 +6,13 @@ The starting point is Dwarkesh Patel's [short interview clip](https://www.youtub
 
 This is an anecdote and a design target. We can test a narrow version by giving a tutor two plausible explanations for one answer and asking it to choose a question that separates them.
 
-The Japanese word [師匠, shishō](https://www.kanjipedia.jp/kotoba/0002777800) refers to a teacher or master of a subject or craft. This is a working repository name. Other software uses the same romanization, including an [unrelated code analyzer](https://github.com/flatt-security/shisho).
+The name Satori (悟り) captures the moment a learner can explain an idea in their own words and use it in a new situation.
 
 ## Comparable approaches
 
 These are descriptions of product mechanisms from their publishers. They do not establish comparative effectiveness, suitability for a particular age or regional availability.
 
-| Reference | Mechanism worth examining | Shishō experiment |
+| Reference | Mechanism worth examining | Satori experiment |
 | --- | --- | --- |
 | [Eureka Labs](https://eurekalabs.ai/) | A person designs course material and an AI assistant guides the learner. | Author the tasks, outcomes and rubrics first. Let AI vary one teaching move. |
 | [Math Academy](https://mathacademy.com/how-it-works) | Adaptive diagnostics, prerequisite relationships and distributed review. Its course range starts above the age targeted here. | Split understanding the instruction from understanding quantity. Keep independent and assisted practice separate. |

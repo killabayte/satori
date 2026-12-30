@@ -22,7 +22,7 @@ def render():
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('-o', '--output', type=Path, default=ROOT / 'Shisho.html')
+    parser.add_argument('-o', '--output', type=Path, default=ROOT / 'Satori.html')
     dest = parser.parse_args().output
     dest.write_text(render(), encoding='utf-8')
     print(dest)

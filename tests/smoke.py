@@ -5,7 +5,7 @@ import shutil
 import sys
 from playwright.sync_api import sync_playwright
 
-html = Path(sys.argv[1] if len(sys.argv)>1 else 'Shisho.html').resolve(strict=True)
+html = Path(sys.argv[1] if len(sys.argv)>1 else 'Satori.html').resolve(strict=True)
 errors, requests = [], []
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
@@ -16,7 +16,7 @@ with sync_playwright() as pw:
     page.goto(html.as_uri())
     def check_screen(name):
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), name
-        if folder:=os.environ.get('SHISHO_SNAPSHOTS'):
+        if folder:=os.environ.get('SATORI_SNAPSHOTS'):
             page.screenshot(path=str(Path(folder)/(name+'.png')),full_page=True)
     def click(*ids):
         for action in ids:

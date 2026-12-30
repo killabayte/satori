@@ -1,4 +1,4 @@
-# Shishō · 師匠
+# Satori · 悟り
 
 **What should a tutor ask after a wrong answer?**
 
@@ -6,7 +6,7 @@ A child hears “How many more?” and answers “seven” when three lanterns a
 
 An engineer sees better click-through and wants to ship a ranking model. Before teaching experimentation, ask how clicks could rise while purchases fall. The reply determines whether to practice metric selection, experiment design or a decision under uncertainty.
 
-Shishō is an early prototype for testing both conversations. The goal is to solve a new problem later without the tutor.
+Satori is an early prototype for testing both conversations. The goal is to solve a new problem later without the tutor.
 
 ## Try it
 
@@ -23,7 +23,7 @@ From this checkout, using Python 3.10+ and its standard library:
 
 ```sh
 python3 build.py
-open Shisho.html  # macOS, or open the file in a browser
+open Satori.html  # macOS, or open the file in a browser
 ```
 
 The generated file is self-contained. The UI is in Russian with spoken or parent-read English prompts. The demo uses authored branches. It does not call a model, grade speech, retain progress between sessions or send answers to a chat. **Послушать** uses a local system voice when one is available. The AI buttons display copyable instructions. Pasting them into a provider is a separate, manual step.
